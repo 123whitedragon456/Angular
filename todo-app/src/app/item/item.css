@@ -1,0 +1,29 @@
+.item-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn-wrapper {
+  display: flex;
+  gap: 5px;
+}
+
+.btn {
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.btn-warn {
+  background-color: #e53935;
+  color: white;
+}
+
+.btn-save {
+  background-color: #4caf50;
+  color: white;
+}

@@ -1,0 +1,49 @@
+<main class="main">
+  <div class="main-card">
+    <h1>{{ componentTitle }}</h1>
+    
+    <h2>
+      {{ itemsList.length }} 
+      @if (itemsList.length === 1) { item } @else { items }
+    </h2>
+
+    <ul>
+      @for (i of itemsList; track i.description) {
+        <li>
+          <app-item (remove)="remove(i)" [item]="i"></app-item>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="add-section">
+    <label for="addItemInput">What would you like to add today?</label>
+    <div class="input-wrapper">
+      <input
+        #newItem
+        id="addItemInput"
+        placeholder="add an item"
+        (keyup.enter)="addItem(newItem.value); newItem.value = ''"
+      >
+      <button class="btn-add" (click)="addItem(newItem.value); newItem.value = ''">Add</button>
+    </div>
+  </div>
+
+  <div class="filter-wrapper">
+    <button class="btn-filter" 
+            [class.active]="filter === 'all'" 
+            (click)="filter = 'all'">
+      All
+    </button>
+    <button class="btn-filter" 
+            [class.active]="filter === 'active'" 
+            (click)="filter = 'active'">
+      To Do
+    </button>
+    <button class="btn-filter" 
+            [class.active]="filter === 'done'" 
+            (click)="filter = 'done'">
+      Done
+    </button>
+  </div>
+</main>

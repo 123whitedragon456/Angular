@@ -1,0 +1,20 @@
+<div class="item-layout">
+  <input
+    type="checkbox"
+    [checked]="item.done"
+    (change)="item.done = !item.done"
+    id="{{item.description}}"
+  />
+  <label [for]="item.description">{{item.description}}</label>
+
+  <div *ngIf="!editable" class="btn-wrapper">
+    <button class="btn" (click)="editable = !editable">Edit</button>
+    <button class="btn btn-warn" (click)="remove.emit()">Delete</button>
+  </div>
+
+  <div *ngIf="editable" class="btn-wrapper">
+    <input #editItem [value]="item.description" (keyup.enter)="saveItem(editItem.value)">
+    <button class="btn" (click)="editable = !editable">Cancel</button>
+    <button class="btn btn-save" (click)="saveItem(editItem.value)">Save</button>
+  </div>
+</div>
